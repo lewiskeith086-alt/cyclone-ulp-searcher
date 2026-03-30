@@ -1,0 +1,120 @@
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(180deg,#151128,#22153c 55%,#120f20);
+  color:#f5f2ff
+}
+.page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px
+}
+.card{
+  width:100%;
+  max-width:860px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:0 20px 60px rgba(0,0,0,.35)
+}
+h1{margin:0 0 8px}
+.sub{color:#d1c6ff}
+label{display:block;margin:14px 0 8px;font-weight:700}
+input[type="text"],input[type="number"]{
+  width:100%;
+  padding:14px 16px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  outline:none
+}
+.dropzone{
+  position:relative;
+  border:2px dashed #a986ff;
+  border-radius:20px;
+  background:rgba(169,134,255,.09);
+  min-height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer
+}
+.dropzone.dragover{
+  border-color:#d9c8ff;
+  background:rgba(169,134,255,.18)
+}
+.dropzone input[type="file"]{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  cursor:pointer
+}
+.drop-inner{text-align:center;padding:24px}
+.icon{font-size:36px;margin-bottom:10px}
+.title{font-size:22px;font-weight:700}
+.hint,.filename{margin-top:8px;color:#d8ccff}
+.file-list{
+  margin-top:10px;
+  max-height:140px;
+  overflow:auto;
+  text-align:left;
+  padding:10px 14px;
+  background:rgba(255,255,255,.05);
+  border-radius:12px
+}
+button{
+  margin-top:18px;
+  width:100%;
+  padding:16px;
+  border:0;
+  border-radius:16px;
+  background:linear-gradient(90deg,#7d4dff,#b283ff);
+  color:#fff;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer
+}
+button:disabled{opacity:.7;cursor:not-allowed}
+.upload-status{margin-top:12px;color:#d8ccff}
+.result{
+  margin-top:20px;
+  padding:16px;
+  border-radius:16px
+}
+.result.ok{
+  background:rgba(54,177,108,.14);
+  border:1px solid rgba(54,177,108,.35)
+}
+.result.bad{
+  background:rgba(200,72,72,.14);
+  border:1px solid rgba(200,72,72,.35)
+}
+.table-wrap{
+  margin-top:20px;
+  overflow:auto;
+  background:rgba(255,255,255,.05);
+  border-radius:16px;
+  padding:10px
+}
+table{
+  width:100%;
+  border-collapse:collapse
+}
+th,td{
+  text-align:left;
+  padding:12px;
+  border-bottom:1px solid rgba(255,255,255,.08)
+}
+th{color:#d8ccff}
+.tips{
+  margin-top:20px;
+  background:rgba(255,255,255,.05);
+  border-radius:16px;
+  padding:16px
+}
+.footer{margin-top:18px;color:#d1c6ff}

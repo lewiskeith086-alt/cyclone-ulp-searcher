@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ bot_name }} Uploader</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <h1>{{ bot_name }}</h1>
+      <p class="sub">Multi-file drag & drop uploader for authorized datasets only.</p>
+
+      <form id="uploadForm" action="/ui/upload" method="post" enctype="multipart/form-data">
+        <label>Dataset group name</label>
+        <input type="text" name="dataset_name" required placeholder="e.g. March Batch Upload">
+
+        <label>Telegram ID (optional)</label>
+        <input type="number" name="uploaded_by_telegram_id" placeholder="e.g. 123456789">
+
+        <label>Files</label>
+        <div id="dropzone" class="dropzone">
+          <input id="fileInput" type="file" name="files" accept=".csv,.txt,.jsonl" multiple required>
+          <div class="drop-inner">
+            <div class="icon">⬆</div>
+            <div class="title">Drop files here or click to browse</div>
+            <div class="hint">Supports multiple CSV, TXT, JSONL files</div>
+            <div id="fileName" class="filename"></div>
+          </div>
+        </div>
+
+        <button id="submitBtn" type="submit">Upload files</button>
+        <div id="uploadStatus" class="upload-status"></div>
+      </form>
+
+      {% if error %}
+      <div class="result bad">
+        <h3>Upload failed</h3>
+        <p>{{ error }}</p>
+      </div>
+      {% endif %}
+
+      {% if results %}
+      <div class="result ok">
+        <h3>Batch upload complete</h3>
+        <p><strong>Files uploaded:</strong> {{ results|length }}</p>
+        <p><strong>Total imported:</strong> {{ total_imported }}</p>
+        <p><strong>Total skipped:</strong> {{ total_skipped }}</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Filename</th>
+              <th>Dataset</th>
+              <th>Imported</th>
+              <th>Skipped</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in results %}
+            <tr>
+              <td>{{ item.filename }}</td>
+              <td>{{ item.dataset_name }}</td>
+              <td>{{ item.record_count }}</td>
+              <td>{{ item.skipped_count }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+
+      <div class="tips">
+        <h3>Supported inputs</h3>
+        <ul>
+          <li>CSV with headers</li>
+          <li>JSONL / TXT with one JSON object per line</li>
+          <li>TXT with one email/domain/phone/url per line</li>
+          <li>Delimited TXT lines using comma, pipe, tab, semicolon, colon</li>
+        </ul>
+      </div>
+
+      <p class="footer">Admin contact: {{ admin_contact }}</p>
+    </div>
+  </div>
+  <script src="/static/upload.js"></script>
+</body>
+</html>
